@@ -7,13 +7,12 @@ const TodoList = ({ todos, onAddTodo, onDeleteTodo }) => {
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       onAddTodo(inputValue);
-      setInputValue(""); 
+      setInputValue("");
     }
   };
 
   return (
     <div className="todo-container position-relative bg-white shadow-sm border">
-      
       <input
         type="text"
         className="form-control border-0 border-bottom rounded-0 py-3 px-4 fs-4 fw-light text-muted"
@@ -23,31 +22,28 @@ const TodoList = ({ todos, onAddTodo, onDeleteTodo }) => {
         onKeyDown={handleKeyDown}
       />
 
-      
       <ul className="list-group list-group-flush">
         {todos.length === 0 ? (
           <li className="list-group-item py-3 px-4 text-muted fs-5 fw-light">
             No hay tareas, añadir tareas
           </li>
         ) : (
-          todos.map((todo, index) => (
+          todos.map((todo) => (
             <TodoItem
-              key={index}
-              text={todo}
-              onDelete={() => onDeleteTodo(index)}
+              key={todo.id}
+              text={todo.label}
+              onDelete={() => onDeleteTodo(todo.id)}
             />
           ))
         )}
       </ul>
 
-      
       <div className="card-footer bg-white border-top py-2 px-3 text-muted fs-7 fw-light d-flex justify-content-between position-relative z-1">
         <span>
           {todos.length} {todos.length === 1 ? "item" : "items"} left
         </span>
       </div>
 
-      
       <div className="paper-stack-1 border position-absolute bg-white"></div>
       <div className="paper-stack-2 border position-absolute bg-white"></div>
     </div>

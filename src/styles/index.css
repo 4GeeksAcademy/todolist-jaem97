@@ -34,3 +34,8 @@
 .fs-7 {
     font-size: 0.8rem;
 }
+
+#ClearButton {
+    background-color: rgba(255, 148, 148, 0.589);
+}
+
